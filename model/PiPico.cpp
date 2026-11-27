@@ -29,6 +29,16 @@ DEALINGS IN THE SOFTWARE.
 
 using namespace codal;
 
+// RP2350 Bootrom IMAGE_DEF block placed within the first 4KB of flash
+__attribute__((used, section(".binary_info_header"), aligned(4)))
+const uint32_t __picobin_image_def[] = {
+    0xffffded3u, // PICOBIN_BLOCK_MARKER_START
+    0x10210142u, // IMAGE_DEF: EXE | ARM | RP2350 | Secure
+    0x000001ffu, // PICOBIN_BLOCK_ITEM_1BS_LAST (1 word)
+    0x00000000u, // relative link to next block (self)
+    0xab123579u  // PICOBIN_BLOCK_MARKER_END
+};
+
 PiPico* pico_device_instance = NULL;
 
 /**

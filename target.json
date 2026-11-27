@@ -1,10 +1,10 @@
 {
-    "device":"PI-PICO",
-    "processor":"RP2040",
-    "architecture":"CORTEX_M0_PLUS",
+    "device":"PI-PICO2",
+    "processor":"RP2350",
+    "architecture":"CORTEX_M33",
     "toolchain":"ARM_GCC",
-    "post_process":"./build/elf2uf2 <OUTPUT_ELF_LOCATION> <OUTPUT_HEX_DESTINATION>/<OUTPUT_HEX_NAME>.uf2",
-    "pre_process":"python ./utils/call_cmake.py ./libraries/codal-rp2040/pico-sdk/tools/elf2uf2 -f elf2uf2 -o ./build",
+    "post_process":"",
+    "pre_process":"",
     "generate_bin":true,
     "generate_hex":true,
     "config":{
@@ -39,7 +39,7 @@
         "REAL_TIME_FUNC": "__attribute__((section(\".time_critical.codal\")))"
     },
     "definitions":"-DPICO_FLOAT_SUPPORT_ROM_V1 -DPICO_DOUBLE_SUPPORT_ROM_V1",
-    "cpu_opts":"-mcpu=cortex-m0plus -mthumb",
+    "cpu_opts":"-mcpu=cortex-m33 -mthumb -mfloat-abi=soft",
     "asm_flags":"",
     "c_flags":"",
     "cpp_flags":"-std=c++11 -fwrapv -fno-rtti -fno-threadsafe-statics -fno-exceptions -fno-unwind-tables -Wl,--gc-sections -Wl,--sort-common -Wno-ignored-qualifiers",

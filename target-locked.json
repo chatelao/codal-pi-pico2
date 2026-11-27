@@ -1,5 +1,5 @@
 {
-    "architecture": "CORTEX_M0_PLUS",
+    "architecture": "CORTEX_M33",
     "asm_flags": "",
     "c_flags": "",
     "config": {
@@ -34,9 +34,9 @@
         "USE_ACCEL_LSB": 0
     },
     "cpp_flags": "-std=c++11 -fwrapv -fno-rtti -fno-threadsafe-statics -fno-exceptions -fno-unwind-tables -Wl,--gc-sections -Wl,--sort-common -Wno-ignored-qualifiers",
-    "cpu_opts": "-mcpu=cortex-m0plus -mthumb",
+    "cpu_opts": "-mcpu=cortex-m33 -mthumb -mfloat-abi=soft",
     "definitions": "-DPICO_FLOAT_SUPPORT_ROM_V1 -DPICO_DOUBLE_SUPPORT_ROM_V1",
-    "device": "PI-PICO",
+    "device": "PI-PICO2",
     "generate_bin": true,
     "generate_hex": true,
     "libraries": [
@@ -54,9 +54,9 @@
         }
     ],
     "linker_flags": "",
-    "post_process": "./build/elf2uf2 <OUTPUT_ELF_LOCATION> <OUTPUT_HEX_DESTINATION>/<OUTPUT_HEX_NAME>.uf2",
-    "pre_process": "python ./utils/call_cmake.py ./libraries/codal-rp2040/pico-sdk/tools/elf2uf2 -f elf2uf2 -o ./build",
-    "processor": "RP2040",
-    "snapshot_version": "v0.0.10",
+    "post_process": "",
+    "pre_process": "",
+    "processor": "RP2350",
+    "snapshot_version": "v0.0.1",
     "toolchain": "ARM_GCC"
 }

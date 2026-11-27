@@ -1,4 +1,4 @@
-project(codal-pi-pico)
+project(codal-pi-pico2)
 
 include("${CODAL_UTILS_LOCATION}")
 
@@ -11,20 +11,20 @@ RECURSIVE_FIND_FILE(MODEL_SOURCE_FILES "${CMAKE_CURRENT_SOURCE_DIR}/model" "*.c?
 
 string(TOLOWER "${CODAL_TARGET_PROCESSOR}" TARGET_PROCESSOR)
 
-set(CMAKE_LINKER_FLAGS "${CMAKE_LINKER_FLAGS} -mcpu=cortex-m0plus -mthumb" PARENT_SCOPE)
-set(CMAKE_EXE_LINKER_FLAGS    "${CMAKE_EXE_LINKER_FLAGS} -mcpu=cortex-m0plus -mthumb" PARENT_SCOPE)
-set(CMAKE_SYSTEM_PROCESSOR "armv7-m" PARENT_SCOPE)
+set(CMAKE_LINKER_FLAGS "${CMAKE_LINKER_FLAGS} -mcpu=cortex-m33 -mthumb -mfloat-abi=soft" PARENT_SCOPE)
+set(CMAKE_EXE_LINKER_FLAGS    "${CMAKE_EXE_LINKER_FLAGS} -mcpu=cortex-m33 -mthumb -mfloat-abi=soft" PARENT_SCOPE)
+set(CMAKE_SYSTEM_PROCESSOR "armv8-m.main" PARENT_SCOPE)
 
 # add them
 include_directories(${INCLUDE_DIRS} ${TOP_LEVEL_INCLUDE_DIRS} ${MODEL_INCLUDE_DIRS})
 
 # create our target
-add_library(codal-pi-pico ${TOP_LEVEL_SOURCE_FILES} ${MODEL_SOURCE_FILES} ${TOP_LEVEL_C_SOURCE_FILES})
+add_library(codal-pi-pico2 ${TOP_LEVEL_SOURCE_FILES} ${MODEL_SOURCE_FILES} ${TOP_LEVEL_C_SOURCE_FILES})
 
 target_link_libraries(
-    codal-pi-pico
+    codal-pi-pico2
     codal-rp2040
 )
 
 # expose it to parent cmake.
-target_include_directories(codal-pi-pico PUBLIC ${MODEL_INCLUDE_DIRS} ${TOP_LEVEL_INCLUDE_DIRS})
+target_include_directories(codal-pi-pico2 PUBLIC ${MODEL_INCLUDE_DIRS} ${TOP_LEVEL_INCLUDE_DIRS})
