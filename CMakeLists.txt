@@ -11,8 +11,8 @@ RECURSIVE_FIND_FILE(MODEL_SOURCE_FILES "${CMAKE_CURRENT_SOURCE_DIR}/model" "*.c?
 
 string(TOLOWER "${CODAL_TARGET_PROCESSOR}" TARGET_PROCESSOR)
 
-set(CMAKE_LINKER_FLAGS "${CMAKE_LINKER_FLAGS} -mcpu=cortex-m33 -mthumb -mfloat-abi=soft" PARENT_SCOPE)
-set(CMAKE_EXE_LINKER_FLAGS    "${CMAKE_EXE_LINKER_FLAGS} -mcpu=cortex-m33 -mthumb -mfloat-abi=soft" PARENT_SCOPE)
+set(CMAKE_LINKER_FLAGS "${CMAKE_LINKER_FLAGS} -mcpu=cortex-m33 -mthumb -mfloat-abi=soft -Wl,-u,__picobin_image_def" PARENT_SCOPE)
+set(CMAKE_EXE_LINKER_FLAGS    "${CMAKE_EXE_LINKER_FLAGS} -mcpu=cortex-m33 -mthumb -mfloat-abi=soft -Wl,-u,__picobin_image_def" PARENT_SCOPE)
 set(CMAKE_SYSTEM_PROCESSOR "armv8-m.main" PARENT_SCOPE)
 
 # add them
